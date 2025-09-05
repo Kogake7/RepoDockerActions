@@ -1,0 +1,18 @@
+name: CI - Build e Reste da Imagem Docker
+
+on: [push]
+
+jobs:
+	build_and_test:
+		runs-on: ubuntu-latest
+		steps: 
+			- name: 1. baixar o código do repositório
+			  uses: actions/checkout@v3
+
+			- name: 2. Construir imagem docker
+			  run: docker build -t app-teste:local
+		
+			- name: 3. Executar o container para validar
+			- run: docker run --rm app-teste:local
+
+      
